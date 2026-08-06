@@ -3,20 +3,39 @@ import { test, expect } from "@playwright/test";
 
 test.describe('First API test - Login', () => {
 
+    let token: string;
+    
+
     test('Verify that user is able to login', async({ request }) => {
-        const response = await request.get('https://jsonplaceholder.typicode.com/posts/1', {
+        const response = await request.post('/api/auth/login', {
             headers: {
                 'Content-Type': 'application/json',
                 'Accept': '*/*'
+            },
+            data: {
+                "username": "shoprite_admin",
+                "password": "changeme123"
             }
-        })
+        });
         const resp = await response.json();
-        expect(resp).toHaveProperty("id", 2)
-        expect(resp).toHaveProperty("userId", 1)
-        expect(resp).toHaveProperty("title")
-        expect(resp).toHaveProperty("body")
-        console.log('The response body: ' + JSON.stringify(resp))
+
+        token = await resp.data.token
+        console.log('The response body: ' + JSON.stringify(resp, null, 2));
         expect(response.status()).toBe(200)
         
+    });
+
+    test('Get dashboard metric', async ({request}) => {
+        console.log(`The token for the dashboard metrics is ${token}`)
+        const response = await request.get('/api/metrics/dashboard', {
+            headers: {
+                "Authorization": `Bearer ${token}`,
+                "Content-Type": "application/json"
+            }
+        });
+
+        const resp = await response.json();
+        console.log('The response of dashboard metrics: ' + JSON.stringify(resp, null, 2))
+        expect(response.status()).toBe(200)
     })
 })
