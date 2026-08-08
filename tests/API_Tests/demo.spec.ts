@@ -4,7 +4,7 @@ import { test, expect } from "@playwright/test";
 test.describe('First API test - Login', () => {
 
     let token: string;
-    
+
 
     test('Verify that user is able to login', async({ request }) => {
         const response = await request.post('/api/auth/login', {
@@ -18,9 +18,9 @@ test.describe('First API test - Login', () => {
             }
         });
         const resp = await response.json();
-
-        token = await resp.data.token
         console.log('The response body: ' + JSON.stringify(resp, null, 2));
+        token = await resp.data.token
+       
         expect(response.status()).toBe(200)
         
     });

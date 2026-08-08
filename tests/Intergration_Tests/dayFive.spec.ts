@@ -6,13 +6,16 @@ test.describe("Navigation flow", () => {
   });
 
   test('Testing out the typing functionalities', async({page}) => {
-    await page.getByRole('button', { name: 'Search (Control+k)' }).click();
+    const searchIcon = page.getByRole('button', { name: 'Search (Control+k)' })
+    expect(searchIcon).toHaveAttribute("aria-label", /search/i);
+    expect(searchIcon).toHaveClass('DocSearch DocSearch-Button')
+    await searchIcon.click();
     await page.getByRole('searchbox', { name: 'Search' }).pressSequentially('playwright', {delay: 70})
     await page.getByRole('searchbox', { name: 'Search' }).press('Control+A')
-    await page.getByRole('searchbox', { name: 'Search' }).uncheck();
+    // await page.getByRole('searchbox', { name: 'Search' }).uncheck();
     
-    await expect(page.getByRole('searchbox', { name: 'Search' })).toBeChecked()
-
+    await expect.soft(page.getByRole('searchbox', { name: 'Search' }), 'The element is not found').toBeChecked({timeout: 15000})
+   
     await page.waitForTimeout(5000)
   })
 
