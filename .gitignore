@@ -8,3 +8,5 @@ node_modules/
 /playwright/.auth/
 .github
 sample.json
+resources/Image_1.png
+resources/Image_2.png

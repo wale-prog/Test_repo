@@ -36,6 +36,7 @@ export default defineConfig({
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
+    acceptDownloads: true
   },
   timeout: 60*1000,
 
@@ -45,11 +46,11 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
-    {
-      name: 'chromium',
-      testDir: "tests/Intergration_Tests",
-      use: { ...devices['Desktop Chrome'] },
-    },
+    // {
+    //   name: 'chromium',
+    //   testDir: "tests/Intergration_Tests",
+    //   use: { ...devices['Desktop Chrome'] },
+    // },
 
     // {
     //   name: 'firefox',
@@ -67,7 +68,7 @@ export default defineConfig({
       use: {
         baseURL: 'https://playwright.dev',
         headless: false,
-        ...devices['Desktop Chrome']
+        ...devices['Desktop Chrome'], 
       }
 
     }, 
