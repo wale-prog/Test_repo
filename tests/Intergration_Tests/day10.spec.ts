@@ -77,9 +77,9 @@ test.describe("Testing popups, new tabs and so on", async () => {
 
 test.describe("Testing file upload and downloads", () => {
 
-  // test.beforeEach(async({page}) => {
-  //   await page.goto('https://testautomationpractice.blogspot.com/')
-  // });
+  test.beforeEach(async({page}) => {
+    await page.goto('https://testautomationpractice.blogspot.com/')
+  });
 
   test('Validate single file upload', async({page}) => {
     await page.locator('#singleFileInput').scrollIntoViewIfNeeded();
@@ -90,7 +90,7 @@ test.describe("Testing file upload and downloads", () => {
   
   test('Validate multiple file upload', async({ page }) => {
     await page.locator('#singleFileInput').scrollIntoViewIfNeeded();
-    await page.locator('#multipleFilesInput').setInputFiles(['resources/Image_2.png', 'resources/Image_1.png'])
+    await page.locator('#multipleFileInput').setInputFiles(['resources/Image_2.png', 'resources/Image_1.png'])
     await page.waitForTimeout(5000)
   });
 
@@ -104,13 +104,19 @@ test.describe("Testing file upload and downloads", () => {
     await chooser.setFiles('resources/Image_2.png')
   });
 
-  test('Download tests', async({ page }) => {
+  test.only('Download tests', async({ page }) => {
     await page.goto('https://rahulshettyacademy.com/upload-download-test/')
+    await expect(page).toHaveScreenshot('landingPage.png')
     const [download] = await Promise.all([
       page.waitForEvent('download'),
       page.getByRole('button', { name: 'Download' }).click()
     ]);
 
+    // await page.screenshot({path: 'resources/screenshot1.png', fullPage: true})
+    await page.getByRole('button', { name: 'Download' }).screenshot({path: 'resources/download_btn.png'})
+
     await download.saveAs('resources/' + download.suggestedFilename())
-  })
+  });
+
+  // test('Validate the ')
 })

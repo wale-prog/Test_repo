@@ -38,7 +38,7 @@ export default defineConfig({
     trace: 'on-first-retry',
     acceptDownloads: true
   },
-  timeout: 60*1000,
+  timeout: 30*1000,
 
   expect: {
     timeout: 30*1000
@@ -67,8 +67,9 @@ export default defineConfig({
       testDir: 'tests/Intergration_Tests',
       use: {
         baseURL: 'https://playwright.dev',
-        headless: false,
-        ...devices['Desktop Chrome'], 
+        headless: true,
+        ...devices['Desktop Chrome'],
+        screenshot: 'on-first-failure',
       }
 
     }, 
